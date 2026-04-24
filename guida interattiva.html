@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Mappa Operativa TIM</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 60px;
+}
+
+.box {
+    padding: 40px;
+    width: 720px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h2 {
+    font-size: 34px;
+    font-weight: 800;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+}
+
+.small {
+    font-size: 19px;
+    margin: 20px 0;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.subtitle {
+    font-size: 24px;
+    background: #ffc107;
+    color: black;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+button {
+    display: block;
+    width: 85%;
+    margin: 10px auto;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.default { background: #00c6ff; color: black; }
+.copy { background: #25D366; color: black; }
+.back { background: #6c757d; color: white; }
+
+.olo { background: #007bff; color: white; }
+.wireline { background: #6f42c1; color: white; }
+.volte { background: #28a745; color: white; }
+
+.hidden { display: none; }
+
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.tim { background: #ff4d4d; }
+.olo_prob { background: #ffc107; color: black; }
+
+.whatsapp {
+    background: #25D366;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="start" class="box">
+    <h2>🚨 CRITICAL ALERT SOCIAL TIM</h2>
+    <button class="default" onclick="next('step1')">Avvia procedura</button>
+</div>
+
+<div id="step1" class="box hidden">
+
+    <h2>STEP 1 (entro 3 min)</h2>
+
+    <div class="subtitle">
+        Segnalare incremento reclami social per operatore TIM
+    </div>
+
+    <div class="whatsapp">
+        📲 Scrivere su WhatsApp
+    </div>
+
+    <div class="small">
+        Riscontriamo un picco di segnalazioni su piattaforma Social per quanto riguarda l'operatore XX con X segnalazioni.<br><br>
+
+        Le problematiche sono legate maggiormente a:<br>
+        - chiamate vocali<br>
+        - internet banda larga<br>
+        - internet mobile<br>
+        - segnale mobile<br>
+        - WiFi<br><br>
+
+        Dettaglio:<br>
+        X - chiamate vocali<br>
+        X - internet banda larga<br>
+        X - internet mobile<br>
+        X - segnale mobile<br>
+        X - WiFi<br><br>
+
+        La maggior parte delle segnalazioni provengono dalla (regione)<br><br>
+
+        Inserire:<br>
+        → screen barrette rosse<br>
+        → grafico a torta<br>
+        → geolocalizzazione (heat map)
+    </div>
+
+    <button class="copy" onclick="copyMessage()">📋 Copia messaggio WhatsApp</button>
+    <button class="default" onclick="next('step2')">Avanti</button>
+    <button class="back" onclick="back('start')">Indietro</button>
+</div>
+
+<div id="step2" class="box hidden">
+    <h2>STEP 2 (entro 2 min)</h2>
+    <div class="small">
+        Verificare su SINAPSI eventuali criticità<br><br>
+        Individuare servizio impattato:
+        <br>- Fonia Fissa
+        <br>- Fonia Mobile
+        <br>- Interconnessione OLO (operatori)
+        <br>- Fonia Poste
+    </div>
+
+    <button class="default" onclick="next('servizio')">Avanti</button>
+    <button class="back" onclick="back('step1')">Indietro</button>
+</div>
+
+<div id="servizio" class="box hidden">
+    <h2>STEP 3 - Seleziona servizio</h2>
+    <button class="olo" onclick="next('olo')">ITC IP OLO (operatori)</button>
+    <button class="wireline" onclick="next('wireline')">IMS Wireline</button>
+    <button class="volte" onclick="next('volte')">IMS VOLTE</button>
+
+    <button class="back" onclick="back('step2')">Indietro</button>
+</div>
+
+<div id="olo" class="box hidden">
+    <h2>ITC IP OLO M2M</h2>
+
+    <div class="whatsapp">
+        📲 Inserire screen allarme su WhatsApp
+    </div>
+
+    <div class="small">
+        Quanti OLO (operatori) sono coinvolti?
+    </div>
+
+    <button class="olo" onclick="showResult('tim')">Più OLO</button>
+    <button class="olo" onclick="showResult('olo')">1-2 OLO</button>
+
+    <div id="result" class="result hidden"></div>
+
+    <button id="continueBtn" class="default hidden" onclick="goAnalysis()">Continua analisi</button>
+    <button class="back" onclick="back('servizio')">Indietro</button>
+</div>
+
+<div id="analisi_tim" class="box hidden">
+    <h2>🔴 Analisi rete TIM</h2>
+    <div class="small">
+        - KPI (TER%, ASRD)<br>
+        - Drill down errori<br>
+        - Verifica fallimenti rete<br>
+        - Grafici KPI
+    </div>
+    <button class="default" onclick="next('fine')">Fine</button>
+</div>
+
+<div id="analisi_olo" class="box hidden">
+    <h2>🟡 Analisi OLO (operatori)</h2>
+    <div class="small">
+        Verifica lato operatore esterno
+    </div>
+    <button class="default" onclick="next('fine')">Fine</button>
+</div>
+
+<div id="fine" class="box hidden">
+    <h2>Monitoraggio</h2>
+    <div class="small">
+        Aggiornare ogni 15 minuti
+    </div>
+    <button onclick="reset()">Ricomincia</button>
+</div>
+
+<script>
+let scelta = "";
+
+function next(id) {
+    document.querySelectorAll('.box').forEach(el => el.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function back(id) {
+    document.querySelectorAll('.box').forEach(el => el.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function reset() {
+    document.querySelectorAll('.box').forEach(el => el.classList.add('hidden'));
+    document.getElementById('start').classList.remove('hidden');
+}
+
+function showResult(type) {
+    scelta = type;
+    let result = document.getElementById('result');
+    let btn = document.getElementById('continueBtn');
+
+    result.classList.remove('hidden');
+    btn.classList.remove('hidden');
+
+    if(type === 'tim') {
+        result.className = "result tim";
+        result.innerHTML = "🔴 Probabile problema RETE TIM";
+    } else {
+        result.className = "result olo_prob";
+        result.innerHTML = "🟡 Probabile problema OLO (operatori)";
+    }
+}
+
+function goAnalysis() {
+    if(scelta === "tim") next('analisi_tim');
+    else next('analisi_olo');
+}
+
+function copyMessage() {
+    const text = `Riscontriamo un picco di segnalazioni su piattaforma Social per quanto riguarda l'operatore XX con X segnalazioni.
+
+Le problematiche sono legate maggiormente a:
+- chiamate vocali
+- internet banda larga
+- internet mobile
+- segnale mobile
+- WiFi
+
+Dettaglio:
+X - chiamate vocali
+X - internet banda larga
+X - internet mobile
+X - segnale mobile
+X - WiFi
+
+La maggior parte delle segnalazioni provengono dalla (regione)`;
+
+    navigator.clipboard.writeText(text);
+    alert("Messaggio copiato!");
+}
+</script>
+
+</body>
+</html>
